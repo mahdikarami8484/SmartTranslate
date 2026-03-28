@@ -37,8 +37,6 @@ bool ClipboardManager::getTextAsUtf8(std::string & utf8_text) {
 
     std::wstring wide_text(pszText);
     convertWStringToUTF8(wide_text, utf8_text);
-
-    LOG_INFO("Successfully retrieved and converted clipboard text.");
     
     closeClipboard();
 
