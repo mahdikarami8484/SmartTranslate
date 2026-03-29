@@ -3,6 +3,7 @@
 #include <string>
 #include <Windows.h>
 #include "logging/logger.hpp"
+#include <QFile>
 
 
 class Helper {
@@ -61,4 +62,13 @@ class Helper {
         return result;
     }
 
+    static QString loadStyleSheet(const QString& path)
+    {
+        QFile file(path);
+
+        if (!file.open(QFile::ReadOnly))
+            return "";
+
+        return file.readAll();
+    } 
 };
