@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>styles/styles.qss</file>
+        <file>fonts/Vazir.ttf</file>
+    </qresource>
+</RCC>
