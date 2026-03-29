@@ -1,0 +1,25 @@
+#floatingTooltip {
+    background: #333333;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 0.5px solid #b8b8b8;
+}
+
+#tooltipLabel {
+    line-height: 105%;
+    color: white;
+    font-family: "Vazir";
+}
+
+#floatingButton {
+    border-radius: 5px;
+    background: #333333;
+    color: white;
+    font-weight: bold;
+    border: 0.5px solid #b8b8b8;
+}
+
+#floatingButton:hover {
+    background: #6b6b6b;
+}
