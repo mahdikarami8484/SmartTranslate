@@ -36,7 +36,7 @@ bool ClipboardManager::getTextAsUtf8(std::string & utf8_text) {
     }
 
     std::wstring wide_text(pszText);
-    convertWStringToUTF8(wide_text, utf8_text);
+    utf8_text = Helper::wstring_to_utf8(wide_text);
     
     closeClipboard();
 
@@ -64,26 +64,3 @@ bool ClipboardManager::isFormatAvailable(UINT format) const
     return IsClipboardFormatAvailable(format);
 }
 
-bool ClipboardManager::convertWStringToUTF8(const std::wstring& wstr, std::string& text) {
-    if (wstr.empty()) {
-        return false;
-    }
-
-    int size_needed = WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), (int)wstr.size(), NULL, 0, NULL, NULL);
-    if (size_needed == 0) {
-        LOG_ERROR("WideCharToMultiByte failed to calculate size.");
-        return false;
-    }
-
-    std::string utf8_string(size_needed, 0);
-    int result = WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), (int)wstr.size(), &utf8_string[0], size_needed, NULL, NULL);
-
-    if (result == 0) {
-        LOG_ERROR("WideCharToMultiByte failed to convert string.");
-        return false;
-    }
-
-    text = utf8_string;
-    
-    return true;
-}

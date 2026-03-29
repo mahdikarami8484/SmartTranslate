@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include "logging/logger.hpp"
+#include "helper.hpp"
 
 #pragma comment(lib, "winhttp.lib")
 
@@ -45,7 +46,6 @@ class HTTPClient {
     
     void cleanupHandles(HINTERNET hReq, HINTERNET hConn);
 
-    std::wstring utf8_to_wide(const std::string& str);
 
     private:
     HINTERNET m_session;

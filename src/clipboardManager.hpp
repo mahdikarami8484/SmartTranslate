@@ -3,6 +3,7 @@
 #include <string>
 #include <Windows.h>
 #include "logging/logger.hpp"
+#include "helper.hpp"
 
 using namespace Logging;
 
@@ -21,9 +22,7 @@ class ClipboardManager {
     private:
     bool openClipboard();
     bool closeClipboard();
-    bool isFormatAvailable(UINT format) const;
-    bool convertWStringToUTF8(const std::wstring& wstr, std::string& text);
-    
+    bool isFormatAvailable(UINT format) const;    
 
     private: class ClipboardDataGuard {
     public:

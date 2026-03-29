@@ -60,7 +60,7 @@ std::string HTTPClient::sendRequestInternal(const std::string &url,
     urlComp.dwUrlPathLength   = -1;
     urlComp.dwExtraInfoLength = -1;
 
-    std::wstring wurl = utf8_to_wide(url);
+    std::wstring wurl = Helper::utf8_to_wstring(url);
 
     if (!WinHttpCrackUrl(wurl.c_str(), 0, 0, &urlComp)) {
         throw HTTPException("Failed to crack URL.", GetLastError());
@@ -158,16 +158,4 @@ std::string HTTPClient::sendRequestInternal(const std::string &url,
 void HTTPClient::cleanupHandles(HINTERNET hReq, HINTERNET hConn) {
     if (hReq) WinHttpCloseHandle(hReq);
     if (hConn) WinHttpCloseHandle(hConn);
-}
-
-std::wstring HTTPClient::utf8_to_wide(const std::string& str) {
-    int size_needed = MultiByteToWideChar(CP_UTF8, 0, str.c_str(),
-                                          (int)str.size(), NULL, 0);
-
-    std::wstring wstr(size_needed, 0);
-
-    MultiByteToWideChar(CP_UTF8, 0, str.c_str(),
-                        (int)str.size(), &wstr[0], size_needed);
-
-    return wstr;
 }
