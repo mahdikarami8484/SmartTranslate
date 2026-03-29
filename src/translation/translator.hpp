@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ollama.hpp"
+#include "ai/ollama.hpp"
 
 class Translator {
     public:

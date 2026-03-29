@@ -3,7 +3,7 @@
 #include <string>
 #include <Windows.h>
 #include "logging/logger.hpp"
-#include "helper.hpp"
+#include "utils/helper.hpp"
 
 using namespace Logging;
 

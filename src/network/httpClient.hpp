@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 #include "logging/logger.hpp"
-#include "helper.hpp"
+#include "utils/helper.hpp"
 
 #pragma comment(lib, "winhttp.lib")
 
