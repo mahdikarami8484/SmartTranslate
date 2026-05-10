@@ -19,12 +19,16 @@ void ClipboardWatcher::onClipboardChanged()
         m_clipboard->blockSignals(false);
         return;
     }
-
-    lastText = text.toStdString();
+    if(lastText == text.toStdString()) {
+        m_clipboard->blockSignals(false);
+        return;
+    }
+        
     QSettings settings("SmartTranslate", "SmartTranslateApp");
     std::string targetLang = settings.value("sourceLang", "auto").toString().toStdString();
     std::string rec = m_translator.translate(text.toStdString(), targetLang);
-
+    
+    lastText = rec;
     QPoint cursorPos = QCursor::pos();
     Application::instance().tooltip->showTextAt(QString::fromStdString(rec), cursorPos);
     // QMessageBox::information(nullptr, "Title", QString::fromStdString(rec));
